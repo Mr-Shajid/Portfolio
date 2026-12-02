@@ -7,7 +7,7 @@ function Skills() {
 
   return (
     <section id="skills" className="scroll-mt-16 border-b border-line py-24">
-      <SectionHeading label="Skills" title="Technologies I work with" />
+      <SectionHeading number="02" label="Skills" title="Technologies I work with" />
 
       <div className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {categories.map((category) => (

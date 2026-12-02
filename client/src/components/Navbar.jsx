@@ -2,11 +2,14 @@ import { useState, useEffect } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 import { site, githubUrl } from '../config/site'
+import { useActiveSection } from '../hooks/useActiveSection'
 
+const sectionIds = site.navLinks.map((link) => link.href.slice(1))
 
 function Navbar() {
   // Controls whether the mobile menu is open
   const [menuOpen, setMenuOpen] = useState(false)
+  const active = useActiveSection(sectionIds)
 
     // Pressing Escape closes the open mobile menu
   useEffect(() => {
@@ -33,14 +36,25 @@ function Navbar() {
         </a>
 
         {/* Desktop links (hidden on small screens) */}
-        <ul className="hidden items-center gap-8 md:flex">
-          {site.navLinks.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} className={linkClass}>
-                {link.label}
-              </a>
-            </li>
-          ))}
+          <ul className="hidden items-center gap-8 md:flex">
+          {site.navLinks.map((link) => {
+            const isActive = active === link.href.slice(1)
+            return (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`text-sm transition-colors hover:text-fg ${
+                    isActive
+                      ? 'text-fg underline decoration-1 underline-offset-8'
+                      : 'text-muted'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              </li>
+            )
+          })}
         </ul>
 
         <div className="flex items-center gap-2">

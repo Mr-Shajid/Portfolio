@@ -9,6 +9,12 @@ export const site = {
   // Your public LinkedIn profile address. Leave empty to show the photo without a link.
   linkedinUrl: 'https://www.linkedin.com/in/shahriar-shajid-b511ab255/',
 
+  // Status line in the hero. Edit it so it is true for you, or set it to '' to hide it.
+  availability: 'Open to junior full-stack and SQA roles',
+
+  // Technologies shown under the hero buttons (keep only what you can back up)
+  heroStack: ['React', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS', 'Postman'],
+
   // Hero text 
   eyebrow: 'CSE Graduate',
   headline: 'Software Quality Assurance & Full-Stack Developer',

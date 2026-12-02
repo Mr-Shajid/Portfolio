@@ -104,3 +104,9 @@ html.theme-transition *::after {
     scroll-behavior: auto !important;
   }
 }
+
+/* Selected text uses the theme colors */
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}

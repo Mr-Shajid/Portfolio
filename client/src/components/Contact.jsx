@@ -22,7 +22,7 @@ function Contact() {
 
   return (
     <section id="contact" className="relative scroll-mt-16 py-24">
-      <SectionHeading label="Contact" title="Get in touch" />
+      <SectionHeading number="04" label="Contact" title="Get in touch" />
 
       <div className="mt-10 grid gap-12 md:grid-cols-5">
         <div className="space-y-6 md:col-span-2">

@@ -35,7 +35,7 @@ function Projects() {
 
   return (
     <section id="projects" className="scroll-mt-16 border-b border-line py-24">
-      <SectionHeading label="Projects" title="Selected work" />
+      <SectionHeading number="03" label="Projects" title="Selected work" />
 
       <div className="mt-10" aria-live="polite">
                 {status === 'loading' && (

@@ -10,7 +10,7 @@ function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[80vh] scroll-mt-16 items-center border-b border-line py-10 sm:py-16 md:py-20"
+      className="relative flex min-h-[85vh] scroll-mt-16 items-center border-b border-line py-20"
     >
       {/* Faint dotted grid. Decorative only, so hidden from screen readers. */}
       <div
@@ -24,26 +24,32 @@ function Hero() {
         }}
       />
 
-      <div className="relative max-w-2xl">
-        <p className="animate-fade-upfont-mono text-xs uppercase tracking-widest text-muted">
-          {site.eyebrow}
-        </p>
+      <div className="relative max-w-3xl">
+        {site.availability && (
+          <p className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 font-mono text-xs text-muted">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-fg" />
+            {site.availability}
+          </p>
+        )}
 
-        <h1 className="animate-fade-up mt-4 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl" style={
-          {animationDelay: '80ms'}
-        }>
+        <h1
+          className="animate-fade-up mt-6 text-balance text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl"
+          style={{ animationDelay: '80ms' }}
+        >
           {site.headline}
         </h1>
 
-        <p className="animate-fade-up mt-6 text-lg leading-relaxed text-muted" style={
-          {animationDelay: '160ms'}
-        }>
+        <p
+          className="animate-fade-up mt-6 max-w-2xl text-lg leading-relaxed text-muted"
+          style={{ animationDelay: '160ms' }}
+        >
           {site.intro}
         </p>
 
-        <div className="animate-fade-up mt-10 flex flex-wrap items-center gap-3" style={
-          {animationDelay: '240ms'}
-        }>
+        <div
+          className="animate-fade-up mt-10 flex flex-wrap items-center gap-3"
+          style={{ animationDelay: '240ms' }}
+        >
           <a href="#projects" className={primaryButton}>
             View Projects
           </a>
@@ -72,6 +78,27 @@ function Hero() {
             <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </div>
+
+        {site.heroStack?.length > 0 && (
+          <div
+            className="animate-fade-up mt-12 border-t border-line pt-6"
+            style={{ animationDelay: '320ms' }}
+          >
+            <p className="font-mono text-xs uppercase tracking-widest text-muted">
+              Working with
+            </p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {site.heroStack.map((tech) => (
+                <li
+                  key={tech}
+                  className="rounded-md border border-line px-2.5 py-1 font-mono text-xs text-muted"
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   )
