@@ -58,3 +58,49 @@
     }
   }
 }
+/* ---------- Motion ---------- */
+
+/* Tailwind turns these into animate-fade-up, animate-slide-down and animate-icon-swap */
+@theme {
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-slide-down: slide-down 0.2s ease-out both;
+  --animate-icon-swap: icon-swap 0.25s ease-out both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slide-down {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes icon-swap {
+    from { opacity: 0; transform: rotate(-60deg) scale(0.7); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* Added for a moment when the theme is toggled, so colors fade instead of snapping */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    border-color 250ms ease !important;
+}
+
+/* People who ask their system for less motion get none */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}

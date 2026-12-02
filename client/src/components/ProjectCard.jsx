@@ -15,7 +15,7 @@ function ProjectCard({ project }) {
   const unavailableClass = 'text-sm text-muted'
 
   return (
-    <article className="flex flex-col border border-line bg-bg p-6 transition-colors hover:border-fg">
+    <article className="flex flex-col border border-line bg-bg p-6 transition duration-200 hover:-translate-y-0.5 hover:border-fg motion-reduce:transform-none">
       {hasImage && (
         <img
           src={project.imageUrl}

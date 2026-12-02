@@ -25,17 +25,25 @@ function Hero() {
       />
 
       <div className="relative max-w-2xl">
-        <p className="font-mono text-xs uppercase tracking-widest text-muted">
+        <p className="animate-fade-upfont-mono text-xs uppercase tracking-widest text-muted">
           {site.eyebrow}
         </p>
 
-        <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+        <h1 className="animate-fade-up mt-4 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl" style={
+          {animationDelay: '80ms'}
+        }>
           {site.headline}
         </h1>
 
-        <p className="mt-6 text-lg leading-relaxed text-muted">{site.intro}</p>
+        <p className="animate-fade-up mt-6 text-lg leading-relaxed text-muted" style={
+          {animationDelay: '160ms'}
+        }>
+          {site.intro}
+        </p>
 
-        <div className="mt-10 flex flex-wrap items-center gap-3">
+        <div className="animate-fade-up mt-10 flex flex-wrap items-center gap-3" style={
+          {animationDelay: '240ms'}
+        }>
           <a href="#projects" className={primaryButton}>
             View Projects
           </a>

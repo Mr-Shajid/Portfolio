@@ -5,6 +5,7 @@ import Skills from '../components/Skills'
 import Projects from '../components/Projects'
 import Contact from '../components/Contact'
 import Footer from '../components/Footer'
+import Reveal from '../components/Reveal'
 
 function Home() {
   return (
@@ -19,10 +20,10 @@ function Home() {
       <Navbar />
       <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl px-6 focus:outline-none">
         <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Contact />
+        <Reveal><About /></Reveal>
+        <Reveal><Skills /></Reveal>
+        <Reveal><Projects /></Reveal>
+        <Reveal><Contact /></Reveal>
       </main>
       <Footer />
     </>

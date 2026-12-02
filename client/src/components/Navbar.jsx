@@ -76,7 +76,7 @@ function Navbar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <ul id="mobile-menu" className="border-t border-line px-6 py-2 md:hidden">
+        <ul id="mobile-menu" className="animate-slide-down border-t border-line px-6 py-2 md:hidden">
           {site.navLinks.map((link) => (
             <li key={link.href}>
               <a
