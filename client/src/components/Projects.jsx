@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import SectionHeading from './SectionHeading'
 import ProjectCard from './ProjectCard'
 import { getProjects } from '../api/projects'
-import GitHubRepos from './GitHubRepos'
 import { useSlowLoading } from '../hooks/useSlowLoading'
 
 function Projects() {
@@ -65,7 +64,6 @@ function Projects() {
           </div>
         )}
       </div>
-      <GitHubRepos />
     </section>
   )
 }

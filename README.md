@@ -16,7 +16,6 @@ changing source code.
 - Sections: Home, About, Skills, Projects, Contact
 - Project gallery loaded from MongoDB, with separate "View Code" and "Live Demo"
   links and honest fallbacks when a link or image is missing
-- "More on GitHub" list from the GitHub API, fetched and cached by the server
 - Contact form with client and server validation, rate limiting, a spam-trap
   field, and email delivery through Resend
 - CV download button (shown only when a real PDF is configured)
@@ -88,8 +87,6 @@ The client needs no `.env` file.
 | `FRONTEND_URL` | The one website allowed to call the API through CORS | Yes |
 | `SESSION_SECRET` | Signs the login cookie | **No** |
 | `TRUST_PROXY_HOPS` | Production only: number of proxies in front of the server (currently 2) | Yes |
-| `GITHUB_USERNAME` | Whose public repositories to list | Yes |
-| `GITHUB_TOKEN` | Optional, read-only, public-data token that raises the GitHub rate limit | **No** |
 | `RESEND_API_KEY` | Email provider key | **No** |
 | `CONTACT_TO_EMAIL` | Where contact messages are delivered | Private |
 | `CONTACT_FROM_EMAIL` | Sender shown on those emails | Yes |
@@ -180,7 +177,6 @@ server/
 |---|---|
 | `GET /api/health` | Public |
 | `GET /api/projects` | Public, published projects only |
-| `GET /api/github/repos` | Public, cached for 10 minutes |
 | `POST /api/contact` | Public, rate limited |
 | `GET /api/auth/csrf-token`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me` | Session and CSRF token |
 | `GET/POST /api/admin/projects`, `GET/PATCH/DELETE /api/admin/projects/:id` | Admin only, CSRF token on changes |
