@@ -58,8 +58,8 @@ function Projects() {
 
         {status === 'ready' && projects.length > 0 && (
           <div className="grid gap-6 md:grid-cols-2">
-            {projects.map((project) => (
-              <ProjectCard key={project._id} project={project} />
+              {projects.map((project, index) => (
+              <ProjectCard key={project._id} project={project} index={index} />
             ))}
           </div>
         )}
